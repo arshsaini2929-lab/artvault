@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ArtVault – A premium online art and painting gallery showcasing world-class artworks.">
+<title>ArtVault – Premium Art & Painting Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Animated Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- Particle Canvas -->
+<canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress-bar" id="scrollBar"></div>
+
+<!-- Floating Shapes -->
+<div class="floating-shapes">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+  <div class="shape shape-4"></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <span class="logo-icon">🎨</span>
+      <span class="logo-text">Art<span class="accent">Vault</span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#artists">Artists</a></li>
+      <li><a href="#featured">Featured</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+      <a href="#gallery" class="nav-cta">Explore Gallery</a>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-parallax" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tag reveal">✦ Welcome to the Gallery of Masters</p>
+    <h1 class="hero-title reveal">Where Art Meets<br><span class="gradient-text" id="typingText">Imagination</span></h1>
+    <p class="hero-sub reveal">Discover extraordinary paintings from the world's most celebrated artists. Every stroke tells a story that transcends time.</p>
+    <div class="hero-btns reveal">
+      <a href="#gallery" class="btn-primary glow-btn">🖼 View Gallery</a>
+      <a href="#artists" class="btn-outline">Meet the Artists</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat"><span class="stat-num" data-target="500">0</span><span class="stat-plus">+</span><p>Artworks</p></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="120">0</span><span class="stat-plus">+</span><p>Artists</p></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="50">0</span><span class="stat-plus">+</span><p>Categories</p></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="10">0</span><span class="stat-plus">K+</span><p>Collectors</p></div>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-line"><div class="scroll-dot"></div></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="services-section" id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-tag">Why Choose Us</p>
+      <h2 class="section-title">Gallery <span class="gradient-text">Features</span></h2>
+      <p class="section-sub">Experience the finest art collection with our premium, world-class gallery services</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card glass-card reveal">
+        <div class="service-icon">🏛️</div>
+        <h3>Curated Masterpieces</h3>
+        <p>Every artwork is hand-selected by our expert curators for its historical significance and breathtaking beauty.</p>
+      </div>
+      <div class="service-card glass-card reveal" data-delay="100">
+        <div class="service-icon">📜</div>
+        <h3>Verified Authenticity</h3>
+        <p>We provide comprehensive provenance and certificates of authenticity for every piece in our exclusive collection.</p>
+      </div>
+      <div class="service-card glass-card reveal" data-delay="200">
+        <div class="service-icon">✈️</div>
+        <h3>Secure Global Delivery</h3>
+        <p>Fully insured, climate-controlled shipping ensures your masterpiece arrives in perfect condition anywhere in the world.</p>
+      </div>
+      <div class="service-card glass-card reveal" data-delay="300">
+        <div class="service-icon">👁️</div>
+        <h3>Private Viewings</h3>
+        <p>Schedule an exclusive, private viewing session with our art advisors to experience the works up close.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories-section" id="categories">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-tag">Browse By Style</p>
+      <h2 class="section-title">Art <span class="gradient-text">Categories</span></h2>
+      <p class="section-sub">Explore different artistic styles and movements that have shaped human creativity</p>
+    </div>
+    <div class="categories-grid">
+      <div class="cat-card reveal" data-cat="abstract">
+        <div class="cat-bg" style="background:linear-gradient(135deg,#7c5cbf,#e05a9c)"></div>
+        <div class="cat-icon">🌀</div>
+        <h3>Abstract</h3>
+        <p>Bold forms & vibrant expression</p>
+        <span class="cat-count">84 works</span>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card reveal" data-cat="renaissance">
+        <div class="cat-bg" style="background:linear-gradient(135deg,#c9a96e,#7a4f1a)"></div>
+        <div class="cat-icon">🏛️</div>
+        <h3>Renaissance</h3>
+        <p>Classical masters & timeless beauty</p>
+        <span class="cat-count">63 works</span>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card reveal" data-cat="watercolor">
+        <div class="cat-bg" style="background:linear-gradient(135deg,#4a9fd4,#a0d8ef)"></div>
+        <div class="cat-icon">💧</div>
+        <h3>Watercolor</h3>
+        <p>Fluid washes & soft expression</p>
+        <span class="cat-count">49 works</span>
+        <div class="cat-arrow">→</div>
+      </div>
+
+      <div class="cat-card reveal" data-cat="portrait">
+        <div class="cat-bg" style="background:linear-gradient(135deg,#c9a96e,#a06030)"></div>
+        <div class="cat-icon">👁️</div>
+        <h3>Portrait</h3>
+        <p>Capturing the human soul</p>
+        <span class="cat-count">95 works</span>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card reveal" data-cat="landscape">
+        <div class="cat-bg" style="background:linear-gradient(135deg,#4a9d6f,#2d6a4f)"></div>
+        <div class="cat-icon">🏔️</div>
+        <h3>Landscape</h3>
+        <p>Nature's breathtaking beauty</p>
+        <span class="cat-count">110 works</span>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card reveal" data-cat="modern">
+        <div class="cat-bg" style="background:linear-gradient(135deg,#e05a5a,#e0a05a)"></div>
+        <div class="cat-icon">⚡</div>
+        <h3>Modern</h3>
+        <p>Contemporary & cutting-edge</p>
+        <span class="cat-count">67 works</span>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-tag">Our Collection</p>
+      <h2 class="section-title">The <span class="gradient-text">Gallery</span></h2>
+      <p class="section-sub">Filter and explore our curated collection of masterpieces from around the world</p>
+    </div>
+    <div class="filter-btns reveal">
+      <button class="filter-btn active" data-filter="all">All Works</button>
+      <button class="filter-btn" data-filter="abstract">Abstract</button>
+      <button class="filter-btn" data-filter="renaissance">Renaissance</button>
+      <button class="filter-btn" data-filter="watercolor">Watercolor</button>
+      <button class="filter-btn" data-filter="portrait">Portrait</button>
+      <button class="filter-btn" data-filter="landscape">Landscape</button>
+      <button class="filter-btn" data-filter="modern">Modern</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- Artists Section -->
+<section class="artists-section" id="artists">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-tag">The Creators</p>
+      <h2 class="section-title">Featured <span class="gradient-text">Artists</span></h2>
+      <p class="section-sub">Talented visionaries who bring canvas to life with passion and unmatched skill</p>
+    </div>
+    <div class="artists-grid" id="artistsGrid"></div>
+  </div>
+</section>
+
+<!-- Featured Section -->
+<section class="featured-section" id="featured">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-tag">Editor's Pick</p>
+      <h2 class="section-title">Featured <span class="gradient-text">Artworks</span></h2>
+      <p class="section-sub">Hand-selected by our curators for their exceptional beauty and significance</p>
+    </div>
+    <div class="featured-grid reveal">
+      <div class="featured-main glass-card">
+        <div class="featured-img-wrap">
+          <img src="asset/ancient_queen.png" alt="The Eternal Queen" loading="lazy">
+          <div class="featured-badge">⭐ Top Pick</div>
+          <div class="featured-price-tag">Priceless</div>
+        </div>
+        <div class="featured-info">
+          <span class="featured-cat">Portrait</span>
+          <h3>The Eternal Queen</h3>
+          <p>A stunning, museum-quality portrait of an ancient queen, featuring masterful chiaroscuro lighting and intricate Renaissance details.</p>
+          <div class="featured-meta">
+            <div class="featured-artist-info">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#0a0a0f;font-size:18px">🎨</div>
+              <span>Unknown Master · 1450</span>
+            </div>
+            <span class="featured-price">Priceless</span>
+          </div>
+          <button class="btn-primary glow-btn" onclick="openModal('ancient_portrait')">View Full Details</button>
+        </div>
+      </div>
+      <div class="featured-side">
+        <div class="featured-small glass-card" onclick="openModal('ancient_painting')">
+          <img src="asset/ancient_painting.png" alt="Echoes of Time" loading="lazy">
+          <div class="featured-small-info">
+            <span class="featured-cat">Classical</span>
+            <h4>Echoes of Time</h4>
+            <div class="fs-meta"><span class="gallery-artist">Marco Bellini</span><span class="featured-price">$3,800</span></div>
+          </div>
+        </div>
+        <div class="featured-small glass-card" onclick="openModal('impressionist_light')">
+          <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=500&q=80" alt="Azure Horizon" loading="lazy">
+          <div class="featured-small-info">
+            <span class="featured-cat">Watercolor</span>
+            <h4>Azure Horizon</h4>
+            <div class="fs-meta"><span class="gallery-artist">Elena Vasquez</span><span class="featured-price">$2,100</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-tag">What People Say</p>
+      <h2 class="section-title">Collector <span class="gradient-text">Reviews</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card glass-card reveal">
+        <div class="quote-icon">"</div>
+        <div class="stars">★★★★★</div>
+        <p>"ArtVault completely transformed how I discover and collect art. The curation is absolutely world-class and the experience is unmatched."</p>
+        <div class="reviewer">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&q=80" alt="Sarah Chen" class="reviewer-img">
+          <div><strong>Sarah Chen</strong><small>Art Collector, New York</small></div>
+        </div>
+      </div>
+      <div class="testimonial-card glass-card reveal">
+        <div class="quote-icon">"</div>
+        <div class="stars">★★★★★</div>
+        <p>"I found my all-time favorite painting here. The gallery experience is truly immersive, beautifully designed, and deeply inspiring."</p>
+        <div class="reviewer">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=60&q=80" alt="Luca Ferrari" class="reviewer-img">
+          <div><strong>Luca Ferrari</strong><small>Interior Designer, Milan</small></div>
+        </div>
+      </div>
+      <div class="testimonial-card glass-card reveal">
+        <div class="quote-icon">"</div>
+        <div class="stars">★★★★★</div>
+        <p>"As an artist myself, I love how this platform showcases talent with such elegance. ArtVault truly celebrates the soul of art."</p>
+        <div class="reviewer">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&q=80" alt="Priya Nair" class="reviewer-img">
+          <div><strong>Priya Nair</strong><small>Artist & Gallery Owner, Mumbai</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-tag">Get In Touch</p>
+      <h2 class="section-title">Contact <span class="gradient-text">Us</span></h2>
+      <p class="section-sub">Have a question or want to commission a piece? We'd love to hear from you.</p>
+    </div>
+    <div class="contact-wrap reveal">
+      <div class="contact-info glass-card">
+        <h3>Visit The Gallery</h3>
+        <div class="contact-item"><span class="contact-icon">📍</span><div><strong>Gallery Location</strong><p>42 Rue de la Paix, Paris, France</p></div></div>
+        <div class="contact-item"><span class="contact-icon">📞</span><div><strong>Phone</strong><p>+33 1 42 60 32 14</p></div></div>
+        <div class="contact-item"><span class="contact-icon">✉️</span><div><strong>Email</strong><p>hello@artvault.art</p></div></div>
+        <div class="contact-item"><span class="contact-icon">🕐</span><div><strong>Opening Hours</strong><p>Tuesday–Sunday: 10AM – 8PM</p></div></div>
+        <div class="social-links">
+          <a href="#" class="social-btn">📸 Instagram</a>
+          <a href="#" class="social-btn">🐦 Twitter</a>
+          <a href="#" class="social-btn">📌 Pinterest</a>
+        </div>
+      </div>
+      <form class="contact-form glass-card" id="contactForm">
+        <h3>Send a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="Artwork inquiry, commission, pricing...">
+        </div>
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea rows="5" placeholder="Tell us about your interest or inquiry..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary glow-btn full-width">Send Message ✉️</button>
+        <div class="form-success" id="formSuccess">✅ Message sent! We'll be in touch within 24 hours.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><span class="logo-icon">🎨</span><span class="logo-text">Art<span class="accent">Vault</span></span></div>
+        <p>Curating extraordinary art for passionate collectors since 2019. Every painting tells a story worth knowing.</p>
+        <div class="footer-social">
+          <a href="#" class="fsocial-btn">📸</a>
+          <a href="#" class="fsocial-btn">🐦</a>
+          <a href="#" class="fsocial-btn">📌</a>
+          <a href="#" class="fsocial-btn">▶️</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Gallery</h4>
+        <ul>
+          <li><a href="#gallery">All Works</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#artists">Artists</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Press & Media</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Get exclusive art drops & curator picks delivered to your inbox.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="your@email.com">
+          <button class="btn-primary">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ArtVault. All rights reserved.</p>
+      <p>Crafted with ❤️ for art lovers worldwide</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal glass-card" id="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-body">
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="">
+        <div class="modal-img-overlay"></div>
+      </div>
+      <div class="modal-info">
+        <span class="featured-cat" id="modalCat"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+        <div class="modal-meta">
+          <div class="meta-item"><strong>Artist</strong><p id="modalArtist"></p></div>
+          <div class="meta-item"><strong>Year</strong><p id="modalYear"></p></div>
+          <div class="meta-item"><strong>Medium</strong><p id="modalMedium"></p></div>
+          <div class="meta-item"><strong>Price</strong><p id="modalPrice" class="modal-price"></p></div>
+        </div>
+        <button class="btn-primary glow-btn full-width">💌 Inquire About This Piece</button>
+        <button class="btn-outline full-width" style="margin-top:10px" onclick="closeModal()">← Back to Gallery</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
